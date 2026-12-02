@@ -1,44 +1,232 @@
-# SecureVisit — Visitor Management System
 
-SecureVisit uses the existing Django `UserProfile` relation for application roles. Its only application roles are `ADMIN` and `RECEPTIONIST`. Django superusers retain Admin access even if their profile role is inconsistent; the role migration also normalizes existing superuser profiles to `ADMIN`.
+# SecureVisit – Visitor Management System
 
-## Run locally on Windows PowerShell
+SecureVisit is a Django-based visitor management system designed to simplify and centralize visitor operations within organizations. It provides a structured platform for managing visitor registrations, monitoring entry and exit activities, maintaining visitor records, and managing access through role-based authentication.
 
-From this project directory, use the Python environment already created in the parent workspace:
+The application is designed around two primary roles: Admin and Receptionist, each with access to specific functionalities based on their responsibilities.
 
-```powershell
-..\.venv\Scripts\python.exe manage.py check
-..\.venv\Scripts\python.exe manage.py migrate
-..\.venv\Scripts\python.exe manage.py runserver
+---
+
+## Features
+
+### 1. Role-Based Authentication
+- Secure user authentication and login.
+- Separate Admin and Receptionist access.
+- Role-based access control and permissions.
+- Profile management.
+- Password management.
+
+### 2. Visitor Management
+- Register and maintain visitor information.
+- Create, view, update, and delete visitor records.
+- Manage visitor details through a centralized interface.
+- Track visitor entry and exit activities.
+- Maintain visitor status throughout the visit lifecycle.
+
+### 3. Admin Dashboard
+- Dedicated administrative dashboard.
+- Visitor analytics and activity insights.
+- Access to visitor management and administrative functionalities.
+- Activity log monitoring.
+- Visitor reports.
+
+### 4. Receptionist Dashboard
+- Dedicated receptionist interface.
+- Register new visitors.
+- Manage visitor records.
+- Monitor visitor check-in and check-out activities.
+- Access relevant visitor information.
+
+### 5. Data Management
+- Database-driven visitor record management.
+- Bulk visitor data import through CSV and JSON.
+- Structured data storage using Django ORM.
+- Database schema management through Django migrations.
+
+### 6. User Interface
+- Responsive web interface.
+- Interactive navigation and dashboard components.
+- Organized visitor management pages.
+- Dedicated interfaces for different user roles.
+
+---
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Backend | Python, Django |
+| Frontend | HTML5, CSS3, JavaScript |
+| Database | SQLite |
+| ORM | Django ORM |
+| Authentication | Django Authentication |
+| Version Control | Git, GitHub |
+
+---
+
+## Project Structure
+
+```text
+SecureVisit/
+│
+├── accounts/
+│   ├── migrations/
+│   ├── management/
+│   ├── templates/
+│   ├── access.py
+│   ├── decorators.py
+│   ├── forms.py
+│   ├── middleware.py
+│   ├── models.py
+│   ├── signals.py
+│   ├── urls.py
+│   └── views.py
+│
+├── config/
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+│
+├── visitors/
+│   ├── migrations/
+│   ├── admin.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── urls.py
+│   └── views.py
+│
+├── static/
+│   ├── css/
+│   └── js/
+│
+├── templates/
+│   ├── accounts/
+│   ├── visitors/
+│   ├── partials/
+│   ├── base.html
+│   └── home.html
+│
+├── .gitignore
+├── manage.py
+├── requirements.txt
+└── README.md
 ```
 
-Open http://127.0.0.1:8000/. To create a new Admin superuser if needed:
+---
 
-```powershell
-..\.venv\Scripts\python.exe manage.py createsuperuser
+## Installation and Setup
+
+Follow these steps to run SecureVisit locally.
+
+### Prerequisites
+
+- Python 3.10 or above
+- Git
+- pip (Python package manager)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Cheth618/sercurevisit.git
 ```
 
-## Role dashboards and routes
+Navigate to the project directory:
 
-- `/admin-dashboard/` — dynamic Admin metrics, recent visitor registrations, inside visitors, seven-day registration chart, and recent receptionist activity.
-- `/receptionist-dashboard/` — today's visitors, active visitors, visits completed today, recent shared records, and quick actions.
-- `/dashboard/` — redirects to the signed-in role's dashboard.
-- `/visitors/` — shared operational visitor directory.
-- `/visitors/add/` — visitor registration; Receptionists enter “Person to meet” manually.
-- `/reports/` and `/visitors/export/<csv|json>/` — Admin only.
-- `/accounts/manage/receptionists/` — Admin-only receptionist creation and activation management.
-- `/accounts/profile/` and `/accounts/profile/password/` — the signed-in user's own profile and password pages.
-- `/activity-logs/` — Admin-wide activity; `/my-activity/` — the signed-in Receptionist's activity.
-- `/admin/` — Django admin, blocked for Receptionist profiles.
+```bash
+cd sercurevisit
+```
 
-Admins can view all records, manage Receptionist accounts, export reports, and delete visitors. Receptionists share the visitor directory, can register and edit visitors, and can check visitors in and out. Receptionists cannot delete records, manage accounts, access Admin reports, or access Admin URLs. Only Admin can change the password for Receptionist.
+### 2. Create a Virtual Environment
 
-Public signup remains available as an account request. New accounts are inactive Receptionists until an Admin activates them. Admin-created Receptionist accounts are active when created. Existing Employee profiles are migrated to Receptionist without deleting users or other records; this deliberately moves those accounts to the shared Receptionist workflow. Existing superuser profiles are migrated to Admin, and superuser access remains privileged independently of the profile role.
+```bash
+python -m venv .venv
+```
 
-Visitor records now retain an optional `created_by` relationship. Existing visitor rows are preserved with `created_by` left empty because their historical creator is unknown. Visitor activity records attribute registrations, edits, check-ins, and check-outs to the account that performed them. Activity links use `SET_NULL`, so deleting an account or visitor does not erase historical activity.
+### 3. Activate the Virtual Environment
 
-## Database backup and migrations
+For Windows PowerShell:
 
-Before the RBAC schema and data migrations, the existing database was copied to `db.sqlite3.pre-rbac-20261123.bak`. The migrations add `Visitor.created_by`, add `VisitorActivity`, update visitor status labels, convert legacy Employee profile values to Receptionist, and normalize superuser profiles to Admin. No database records are deleted.
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-Login sessions persist when the development server restarts and do not expire just because the browser is closed.
+For Windows Command Prompt:
+
+```cmd
+.venv\Scripts\activate
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Apply Database Migrations
+
+```bash
+python manage.py migrate
+```
+
+### 6. Create an Administrator Account
+
+```bash
+python manage.py createsuperuser
+```
+
+Follow the prompts to create your administrator credentials.
+
+### 7. Start the Development Server
+
+```bash
+python manage.py runserver
+```
+
+Open your browser and visit:
+
+http://127.0.0.1:8000/
+
+---
+
+## Database
+
+SecureVisit uses SQLite as its local development database and Django ORM for database operations.
+
+Database migrations are maintained within the respective Django applications to manage schema changes and maintain database consistency.
+
+The database stores application data related to user profiles, visitor information, and visitor management operations.
+
+---
+
+## Application Roles
+
+| Role | Responsibilities |
+|---|---|
+| Admin | Administrative access, visitor analytics, reports, user management and activity monitoring |
+| Receptionist | Visitor registration, visitor record management and check-in/check-out operations |
+
+---
+
+## Project Information
+
+**Project Name:** SecureVisit
+
+**Project Type:** Full-Stack Web Application
+
+**Domain:** Visitor Management System
+
+**Developed By:** Chethan N.
+
+**Institution:** Christ University, Bengaluru
+
+**Program:** M.Sc. Data Science
+
+---
+
+## Repository
+
+GitHub: https://github.com/Cheth618/sercurevisit
+
+---
+
+Developed as an academic project to demonstrate full-stack web development, database management, authentication, role-based access control, and CRUD operations using Django.
