@@ -28,3 +28,6 @@ staticfiles/
 
 # Logs
 *.log
+
+# Deployment
+*.pid
