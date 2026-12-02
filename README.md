@@ -7,13 +7,31 @@ The application is designed around two primary roles: Admin and Receptionist, ea
 
 ---
 
+## Live Demo
+
+You can explore the deployed SecureVisit application using the following demo credentials.
+
+**Admin Account**
+
+| Field | Credentials |
+|---|---|
+| Username | `admin` |
+| Email | `admin32@gmail.com` |
+| Password | `Visit@2026` |
+
+**Live Application:** https://sercurevisit.onrender.com
+
+**Note:** These credentials are provided for demonstration purposes. Please avoid changing account settings, user permissions, or the password while exploring the application.
+
+---
+
 ## Features
 
 ### 1. Role-Based Authentication
 - Secure user authentication and login.
 - Separate Admin and Receptionist access.
 - Role-based access control and permissions.
-- Profile management.
+- Profile management with profile picture support.
 - Password management.
 
 ### 2. Visitor Management
@@ -57,10 +75,12 @@ The application is designed around two primary roles: Admin and Receptionist, ea
 |---|---|
 | Backend | Python, Django |
 | Frontend | HTML5, CSS3, JavaScript |
-| Database | SQLite |
+| Database | SQLite (Local), PostgreSQL (Production) |
 | ORM | Django ORM |
 | Authentication | Django Authentication |
 | Version Control | Git, GitHub |
+| Deployment | Render |
+| Database Hosting | Neon PostgreSQL |
 
 ---
 
@@ -190,7 +210,9 @@ http://127.0.0.1:8000/
 
 ## Database
 
-SecureVisit uses SQLite as its local development database and Django ORM for database operations.
+SecureVisit uses SQLite as its local development database and PostgreSQL for production deployment.
+
+Django ORM is used for database operations and application data management.
 
 Database migrations are maintained within the respective Django applications to manage schema changes and maintain database consistency.
 
@@ -204,6 +226,16 @@ The database stores application data related to user profiles, visitor informati
 |---|---|
 | Admin | Administrative access, visitor analytics, reports, user management and activity monitoring |
 | Receptionist | Visitor registration, visitor record management and check-in/check-out operations |
+
+---
+
+## Deployment
+
+SecureVisit is deployed using Render, with Neon PostgreSQL as its production database.
+
+The production environment uses environment variables to manage sensitive configuration values, including database credentials and administrator account details.
+
+The application is configured to deploy automatically when changes are pushed to the connected GitHub repository.
 
 ---
 
