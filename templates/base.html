@@ -1,0 +1,65 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}SecureVisit{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261130-profile-image-layout">
+    <script defer src="{% static 'js/app.js' %}?v=20261127-clock"></script>
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="shell">
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="{% url 'dashboard' %}"><b>S</b><span>SecureVisit<small>VISITOR MANAGEMENT</small></span></a>
+        <p class="side-label">WORKSPACE</p>
+        {% if user.is_superuser or user.profile.role == 'ADMIN' %}
+            <a class="nav{% if request.resolver_match.url_name == 'visitor_list' or request.resolver_match.url_name == 'visitor_create' or request.resolver_match.url_name == 'visitor_update' or request.resolver_match.url_name == 'visitor_change_status' or request.resolver_match.url_name == 'visitor_delete' or request.resolver_match.url_name == 'check_in' or request.resolver_match.url_name == 'check_out' %} active{% endif %}" href="{% url 'visitor_list' %}">All Visitors</a>
+            <a class="nav{% if request.resolver_match.url_name == 'visitor_analytics' %} active{% endif %}" href="{% url 'visitor_analytics' %}">Visitor Analytics</a>
+            <a class="nav{% if request.resolver_match.url_name == 'receptionist_list' or request.resolver_match.url_name == 'receptionist_create' or request.resolver_match.url_name == 'receptionist_update' %} active{% endif %}" href="{% url 'receptionist_list' %}">Receptionist Management</a>
+            <a class="nav{% if request.resolver_match.url_name == 'activity_logs' %} active{% endif %}" href="{% url 'activity_logs' %}">Activity Logs</a>
+            <a class="nav{% if request.resolver_match.url_name == 'reports' %} active{% endif %}" href="{% url 'reports' %}">Reports &amp; Export</a>
+            <a class="nav{% if request.resolver_match.url_name == 'admin_profile' or request.resolver_match.url_name == 'my_profile' %} active{% endif %}" href="{% url 'my_profile' %}">My Profile</a>
+        {% else %}
+            <a class="nav{% if request.resolver_match.url_name == 'receptionist_dashboard' %} active{% endif %}" href="{% url 'receptionist_dashboard' %}">Dashboard</a>
+            <a class="nav{% if request.resolver_match.url_name == 'visitor_create' %} active{% endif %}" href="{% url 'visitor_create' %}">Register Visitor</a>
+            <a class="nav{% if request.resolver_match.url_name == 'visitor_list' or request.resolver_match.url_name == 'visitor_update' or request.resolver_match.url_name == 'visitor_change_status' or request.resolver_match.url_name == 'check_in' or request.resolver_match.url_name == 'check_out' %} active{% endif %}" href="{% url 'visitor_list' %}">Visitor Directory</a>
+            <a class="nav{% if request.resolver_match.url_name == 'visitor_import' %} active{% endif %}" href="{% url 'visitor_import' %}">Add Data</a>
+            <a class="nav{% if request.resolver_match.url_name == 'my_profile' %} active{% endif %}" href="{% url 'my_profile' %}">My Profile</a>
+        {% endif %}
+        <div class="side-bottom">
+            <div class="user">
+                {% if user.profile.image %}<img class="avatar profile-photo" src="{{ user.profile.image.url }}" alt="{{ user.username }} profile photo">{% else %}<span class="avatar">{{ user.username|slice:':1'|upper }}</span>{% endif %}
+                <span><b>{{ user.get_full_name|default:user.username }}</b>
+                    <small>{% if user.is_superuser or user.profile.role == 'ADMIN' %}Administrator{% else %}Receptionist{% endif %}</small>
+                </span>
+            </div>
+            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout">Sign out</button></form>
+        </div>
+    </aside>
+    <main class="main">
+        <header class="topbar">
+            <button id="menuToggle" class="menu" aria-label="Toggle navigation">â˜°</button>
+            <div><small>SECUREVISIT / WORKSPACE</small><b>{% block heading %}Workspace{% endblock %}</b></div>
+            <div class="topbar-clock" id="topbarClock" aria-label="Local date and time">
+                <time id="clockTime">--:--:--</time><span id="clockMeridiem">--</span>
+                <span class="clock-date"><span id="clockWeekday">---</span>, <span id="clockMonth">---</span> <span id="clockDay">--</span></span>
+            </div>
+            <span class="active-light" role="status" aria-label="Active" title="Active"></span>
+        </header>
+        <section class="content">
+            {% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+</div>
+{% else %}
+    {% block public %}{% endblock %}
+{% endif %}
+</body>
+</html>
+
+

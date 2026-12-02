@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Overview · SecureVisit{% endblock %}
+{% block heading %}Overview{% endblock %}
+{% block content %}<div class="intro">
+    <div><small>YOUR FRONT DESK AT A GLANCE</small>
+        <h1>Welcome, {{ user.first_name|default:user.username }}.</h1>
+        <p>Here's what's happening with your visitors.</p>
+    </div><a class="btn primary" href="{% url 'visitor_create' %}">＋ Register visitor</a>
+</div>
+<div class="stats">
+    <article><small>ALL RECORDS</small><b data-count="{{ total_count }}">{{ total_count }}</b><span>Total
+            visitors</span></article>
+    <article><small>UPCOMING</small><b data-count="{{ expected_count }}">{{ expected_count }}</b><span>Expected
+            visitors</span></article>
+    <article><small>ON PREMISES</small><b data-count="{{ inside_count }}">{{ inside_count }}</b><span>Currently
+            inside</span></article>
+    <article><small>COMPLETED</small><b data-count="{{ completed_count }}">{{ completed_count }}</b><span>Checked
+            out</span></article>
+</div>
+<div class="section-title">
+    <div><small>RECENT ACTIVITY</small>
+        <h2>Recent visitors</h2>
+    </div><a href="{% url 'visitor_list' %}">View all visitors →</a>
+</div>
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>VISITOR</th>
+                <th>COMPANY</th>
+                <th>PERSON TO MEET</th>
+                <th>STATUS</th>
+                <th>CHECKED IN</th>
+                <th>CHECKED OUT</th>
+            </tr>
+        </thead>
+        <tbody>{% for v in visitors %}<tr>
+                <td><b>{{ v.full_name }}</b><small>{{ v.email }}</small></td>
+                <td>{{ v.company|default:'—' }}</td>
+                <td>{{ v.host }}</td>
+                <td><span class="status {{ v.status|lower }}">{{ v.get_status_display }}</span></td>
+                <td>{{ v.check_in_at|date:'d M Y, H:i'|default:'—' }}</td>
+                <td>{{ v.check_out_at|date:'d M Y, H:i'|default:'—' }}</td>
+            </tr>{% empty %}<tr>
+                <td colspan="6" class="empty">No visitor records yet. Register your first visitor.</td>
+            </tr>{% endfor %}</tbody>
+    </table>
+</div>{% endblock %}

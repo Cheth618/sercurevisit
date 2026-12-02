@@ -1,0 +1,15 @@
+<div class="profile-image-control">
+    {% if widget.is_initial %}
+        <div class="profile-image-current"><small>Current photo</small><a href="{{ widget.value.url }}">{{ widget.value }}</a></div>
+        {% if not widget.required %}
+            <label class="profile-image-clear" for="{{ widget.checkbox_id }}">
+                <input type="checkbox" name="{{ widget.checkbox_name }}" id="{{ widget.checkbox_id }}"{% if widget.attrs.disabled %} disabled{% endif %}{% if widget.attrs.checked %} checked{% endif %}>
+                <span>Remove current photo</span>
+            </label>
+        {% endif %}
+    {% endif %}
+    <label class="profile-image-replace">
+        <span>{% if widget.is_initial %}Choose a replacement{% else %}Choose a profile photo{% endif %}</span>
+        <input type="{{ widget.type }}" name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}>
+    </label>
+</div>

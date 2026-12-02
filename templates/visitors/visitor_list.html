@@ -1,0 +1,53 @@
+﻿{% extends 'base.html' %}
+{% block title %}Visitor Directory | SecureVisit{% endblock %}
+{% block heading %}Visitor Directory{% endblock %}
+{% block content %}
+<div class="intro">
+    <div><small>{% if is_admin %}ADMIN / RECORDS{% else %}RECEPTION / OPERATIONS{% endif %}</small>
+        <h1>{% if is_admin %}All Visitors{% else %}Visitor Directory{% endif %}</h1>
+        <p>Shared visitor records for SecureVisit operations.</p>
+    </div>
+    <a class="btn primary" href="{% url 'visitor_create' %}">+ Register visitor</a>
+</div>
+<form class="toolbar" method="get">
+    <input id="visitorSearch" name="q" value="{{ query }}" placeholder="Search name, company, email or person to meet...">
+    <select name="status">
+        <option value="">All statuses</option>
+        <option value="EXPECTED" {% if selected_status == 'EXPECTED' %}selected{% endif %}>Expected</option>
+        <option value="CHECKED_IN" {% if selected_status == 'CHECKED_IN' %}selected{% endif %}>Inside</option>
+        <option value="CHECKED_OUT" {% if selected_status == 'CHECKED_OUT' %}selected{% endif %}>Checked Out</option>
+        <option value="CANCELLED" {% if selected_status == 'CANCELLED' %}selected{% endif %}>Cancelled</option>
+    </select>
+    <button class="btn dark">Filter</button>
+    {% if query or selected_status %}<a href="{% url 'visitor_list' %}?clear=1">Clear</a>{% endif %}
+</form>
+<div class="table-wrap" id="visitor-directory">
+<table>
+    <thead><tr><th>VISITOR</th><th>CONTACT</th><th>PURPOSE</th><th>PERSON TO MEET</th><th>STATUS</th><th>CHECKED IN</th><th>CHECKED OUT</th><th>ACTIONS</th></tr></thead>
+    <tbody>
+    {% for v in visitors %}
+        <tr>
+            <td><b>{{ v.full_name }}</b><small>{{ v.company|default:'Individual visitor' }}</small></td>
+            <td>{{ v.email }}<small>{{ v.phone }}</small></td>
+            <td>{{ v.purpose }}</td><td>{{ v.host }}</td>
+            <td><span class="status {{ v.status|lower }}">{{ v.get_status_display }}</span></td>
+            <td>{{ v.check_in_at|date:'d M Y, H:i'|default:'' }}</td>
+            <td>{{ v.check_out_at|date:'d M Y, H:i'|default:'' }}</td>
+            <td class="actions">
+                <form method="post" action="{% url 'visitor_change_status' v.pk %}">
+                    {% csrf_token %}
+                    <select name="status" aria-label="Status for {{ v.full_name }}">
+                        {% for value,label in v.STATUSES %}<option value="{{ value }}" {% if v.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+                    </select>
+                    <button class="mini green">Update status</button>
+                </form>
+                <a class="mini" href="{% url 'visitor_update' v.pk %}" aria-label="Edit {{ v.full_name }}">Edit visitor</a>
+                {% if is_admin %}<a class="mini danger" href="{% url 'visitor_delete' v.pk %}" aria-label="Delete {{ v.full_name }}">Delete visitor</a>{% endif %}
+            </td>
+        </tr>
+    {% empty %}<tr><td colspan="8" class="empty">No matching visitors found.</td></tr>{% endfor %}
+    </tbody>
+</table>
+</div>
+{% if page_obj.paginator.num_pages > 1 %}<nav class="pagination" aria-label="Visitor pages">{% if page_obj.has_previous %}<a href="?q={{ query|urlencode }}&amp;status={{ selected_status|urlencode }}&amp;page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}<span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span><form method="get" action="{% url 'visitor_list' %}" class="page-jump">{% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}{% if selected_status %}<input type="hidden" name="status" value="{{ selected_status }}">{% endif %}<label for="page-number">Go to</label><input id="page-number" type="number" name="page" min="1" max="{{ page_obj.paginator.num_pages }}" value="{{ page_obj.number }}" aria-label="Page number"><button type="submit">Go</button></form>{% if page_obj.has_next %}<a href="?q={{ query|urlencode }}&amp;status={{ selected_status|urlencode }}&amp;page={{ page_obj.next_page_number }}">Next</a>{% endif %}</nav>{% endif %}
+{% endblock %}

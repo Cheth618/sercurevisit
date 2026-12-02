@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}SecureVisit — Welcome{% endblock %}
+{% block public %}
+<div class="landing">
+    <div class="landing-copy">
+        <a class="brand light" href="{% url 'about' %}"><b>S</b><span>SecureVisit<small>VISITOR MANAGEMENT</small></span></a>
+        <div class="hero">
+            <small>WELCOME TO A SMARTER FRONT DESK</small>
+            <h1>Every visit.<br><em>Under control.</em></h1>
+            <p>A simpler, safer way to welcome guests, track arrivals and keep your workplace moving.</p>
+            <ul><li>✓ &nbsp; Quick visitor registration</li><li>✓ &nbsp; Real-time check-in tracking</li><li>✓ &nbsp; Role-based access</li></ul>
+            <div class="entry-options"><a class="btn white" href="{% url 'admin_login' %}">Admin Access</a><a class="btn outline" href="{% url 'login' %}">Receptionist Access</a></div>
+            <a class="plain" href="{% url 'signup' %}">Request an account</a><a class="landing-about" href="{% url 'about' %}">About SecureVisit →</a>
+        </div>
+        <small class="foot">SECUREVISIT · SMART VISITOR MANAGEMENT</small>
+    </div>
+    <div class="landing-art"><div class="preview"><small>SECURE WORKSPACE</small><h2>Visitor operations</h2><hr><p><i>01</i><span><b>Role based access</b><small>Separate administrator and reception entry</small></span></p><p><i>02</i><span><b>Live visitor records</b><small>Registration and check-in tracking</small></span></p><p><i>03</i><span><b>Operational reporting</b><small>Analytics from saved system records</small></span></p></div></div>
+</div>
+{% endblock %}

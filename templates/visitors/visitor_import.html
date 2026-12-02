@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Add Data · SecureVisit{% endblock %}
+{% block heading %}Add Data{% endblock %}
+{% block content %}
+<div class="intro">
+    <div><small>VISITOR RECORDS</small><h1>Bulk Visitor Import</h1><p>Upload a spreadsheet to register visitor records in one step.</p></div>
+</div>
+<section class="import-card">
+    <form method="post" enctype="multipart/form-data" id="visitorImportForm" data-preview-url="{% url 'visitor_import_preview' %}">
+        {% csrf_token %}
+        <label class="drop-zone" id="visitorDropZone" for="visitor-file">
+            <svg class="upload-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3H8a3 3 0 0 0-3 3v20a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3V12z"/><path d="M18 3v9h9M16 24v-9m-4 4 4-4 4 4"/></svg>
+            <strong id="dropTitle">Drag and drop your visitor file here</strong>
+            <span>Supported formats: XLSX, CSV</span>
+            <span class="select-file">Select File</span>
+            <input id="visitor-file" type="file" name="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required>
+        </label>
+        <div class="import-file-meta"><span>Maximum file size: 5 MB</span><span>CSV or XLSX</span></div>
+        <div class="import-submit"><span id="selectedFileName">Choose a file to see its name here.</span><button class="btn primary" id="importSubmit" type="submit">Upload and register</button></div>
+    </form>
+    <div class="import-preview" id="importPreview" hidden>
+        <div class="import-divider"></div>
+        <h2>Import preview</h2>
+        <div class="import-stats">
+            <div><b id="previewTotal">0</b><span>Total rows</span></div>
+            <div><b id="previewValid">0</b><span>Valid rows</span></div>
+            <div><b id="previewErrorsCount">0</b><span>Errors</span></div>
+        </div>
+        <p class="preview-caption" id="previewMessage">Showing up to 10 valid rows.</p>
+        <p class="preview-caption">Optional columns: status, check_in_at, check_out_at. Date example: 25 Nov 2026, 08:47.</p>
+        <div class="table-wrap import-preview-table"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Purpose</th><th>Person to meet</th><th>Status</th><th>Checked in</th><th>Checked out</th></tr></thead><tbody id="previewRows"></tbody></table></div>
+        <div class="import-errors" id="previewRowErrors" hidden></div>
+    </div>
+    {% if imported_count %}<div class="import-success">{{ imported_count }} visitor record(s) registered successfully.</div>{% endif %}
+    {% if row_errors %}<div class="import-errors"><b>Some rows need attention</b><ul>{% for error in row_errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+</section>
+{% endblock %}

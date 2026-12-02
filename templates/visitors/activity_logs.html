@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}Activity Logs · SecureVisit{% endblock %}{% block heading %}Activity Logs{% endblock %}{% block content %}
+<div class="intro"><div><small>ADMIN / AUDIT</small><h1>Activity logs</h1><p>Visitor actions recorded across the front desk.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>TIME</th><th>ACCOUNT</th><th>ROLE</th><th>ACTION</th><th>VISITOR</th></tr></thead><tbody>
+{% for item in activities %}<tr><td>{{ item.created_at|date:'d M Y, H:i' }}</td><td>{{ item.actor.get_full_name|default:item.actor.username|default:'Former account' }}</td><td>{{ item.actor.profile.get_role_display|default:'—' }}</td><td>{{ item.get_action_display }}{% if item.details %}<small>{{ item.details }}</small>{% endif %}</td><td>{{ item.visitor.full_name|default:'Deleted visitor' }}</td></tr>{% empty %}<tr><td colspan="5" class="empty">No activity has been recorded yet.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

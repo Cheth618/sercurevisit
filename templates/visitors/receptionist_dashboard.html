@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Receptionist Dashboard · SecureVisit{% endblock %}
+{% block heading %}Receptionist Dashboard{% endblock %}
+{% block content %}
+<div class="intro"><div><small>FRONT DESK</small><h1>Good day, {{ user.first_name|default:user.username }}.</h1><p>Shared visitor operations for today.</p></div><a class="btn primary" href="{% url 'visitor_create' %}">+ Register visitor</a></div>
+<div class="stats">
+    <article><small>TODAY'S VISITORS</small><b>{{ today_count }}</b><span>Registered today</span></article>
+    <article><small>ACTIVE VISITORS</small><b>{{ active_count }}</b><span>Inside now</span></article>
+    <article><small>COMPLETED TODAY</small><b>{{ completed_count }}</b><span>Checked out today</span></article>
+</div>
+<div class="quick-actions"><a class="btn primary" href="{% url 'visitor_create' %}">Register visitor</a><a class="btn outline" href="{% url 'visitor_list' %}">Open visitor directory</a></div>
+<div class="section-title section-spaced"><div><small>SHARED DIRECTORY</small><h2>Recent visitor records</h2></div><a href="{% url 'visitor_list' %}">View directory →</a></div>
+<div class="table-wrap"><table><thead><tr><th>VISITOR</th><th>PERSON TO MEET</th><th>REGISTERED</th><th>STATUS</th><th>CHECKED IN</th></tr></thead><tbody>
+{% for v in recent_visitors %}<tr><td><b>{{ v.full_name }}</b><small>{{ v.company|default:v.email }}</small></td><td>{{ v.host }}</td><td>{{ v.created_at|date:'d M Y, H:i' }}</td><td><span class="status {{ v.status|lower }}">{{ v.get_status_display }}</span></td><td>{{ v.check_in_at|date:'d M Y, H:i'|default:'—' }}</td></tr>{% empty %}<tr><td colspan="5" class="empty">No visitor records yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}Reports · SecureVisit{% endblock %}{% block heading %}Reports{% endblock %}{% block content %}
+<div class="intro"><div><small>ADMIN / REPORTING</small><h1>Visitor reports</h1><p>Current visitor totals with export options.</p></div></div>
+<div class="stats"><article><small>TOTAL VISITORS</small><b>{{ total_count }}</b><span>All records</span></article><article><small>INSIDE NOW</small><b>{{ inside_count }}</b><span>Currently checked in</span></article><article><small>VISITORS TODAY</small><b>{{ today_count }}</b><span>Registered today</span></article></div>
+<div class="panel"><div class="section-title"><div><small>DOWNLOAD</small><h2>Visitor register</h2></div></div><p class="muted">Exports include every visitor record currently in the database.</p><div class="quick-actions"><a class="btn outline" href="{% url 'visitor_export' 'csv' %}">Download CSV</a><a class="btn outline" href="{% url 'visitor_export' 'json' %}">Download JSON</a></div></div>
+{% endblock %}

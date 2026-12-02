@@ -1,0 +1,68 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} · SecureVisit{% endblock %}
+
+{% block heading %}{{ page_title }}{% endblock %}
+
+{% block content %}
+
+<div class="intro">
+    <div>
+        <small>VISITOR DIRECTORY / FORM</small>
+        <h1>{{ page_title }}</h1>
+        <p>Enter visitor details below. Required fields are marked.</p>
+    </div>
+    <a class="btn outline" href="{% url 'visitor_list' %}">← Back</a>
+</div>
+
+<div class="form-card">
+    <form method="post" id="visitorForm" novalidate>
+        {% csrf_token %}
+
+        <div class="form-heading">
+            <b>Visitor information</b>
+            <small>Basic details about the person visiting</small>
+        </div>
+
+        <div class="fields">
+
+            {% for field in form %}
+
+                <label>
+                    {{ field.label }}
+
+                    {% if field.field.required %}
+                        *
+                    {% endif %}
+
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <small class="field-error">
+                            {{ field.errors|striptags }}
+                        </small>
+                    {% endif %}
+
+                </label>
+
+            {% endfor %}
+
+        </div>
+
+        <p class="notice">
+            ⓘ Double-check contact details before saving this visitor record.
+        </p>
+
+        <div class="form-actions">
+            <a class="btn outline" href="{% url 'visitor_list' %}">Cancel</a>
+
+            <button class="btn primary">
+                {{ button_text }} →
+            </button>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

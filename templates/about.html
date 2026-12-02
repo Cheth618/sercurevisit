@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}About SecureVisit{% endblock %}
+{% block heading %}About SecureVisit{% endblock %}
+{% block content %}
+  {% include 'partials/about_content.html' %}
+{% endblock %}
+{% block public %}
+  <main class="about-public">
+    <header class="about-nav">
+      <a class="brand" href="{% url 'about' %}"><b>S</b><span>SecureVisit<small>VISITOR MANAGEMENT</small></span></a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'login' %}">Sign in</a>
+        <a class="btn primary" href="{% url 'signup' %}">Create account</a>
+      </nav>
+    </header>
+    {% include 'partials/about_content.html' %}
+    <footer class="about-footer">SECUREVISIT · SMART VISITOR MANAGEMENT</footer>
+  </main>
+{% endblock %}

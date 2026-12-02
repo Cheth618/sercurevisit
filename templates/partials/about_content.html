@@ -1,0 +1,36 @@
+<div class="about-content">
+  <section class="about-hero">
+    <small>ABOUT SECUREVISIT</small>
+    <h1>A better welcome starts with a smoother visit.</h1>
+    <p>SecureVisit helps teams keep visitor arrivals organized, from the first check-in to the end of a visit. It brings the details into one clear workspace, so your front desk and hosts can spend less time chasing information and more time welcoming people.</p>
+    <div class="about-actions">
+      {% if user.is_authenticated %}
+        <a class="btn primary" href="{% url 'dashboard' %}">Go to your workspace →</a>
+      {% else %}
+        <a class="btn primary" href="{% url 'signup' %}">Get started →</a>
+        <a class="about-signin" href="{% url 'login' %}">Already have an account? Sign in</a>
+      {% endif %}
+    </div>
+  </section>
+  <section class="about-values">
+    <article>
+      <span>01</span>
+      <h2>Make arrivals simple</h2>
+      <p>Capture visitor details in one place and keep registration straightforward for the people welcoming them.</p>
+    </article>
+    <article>
+      <span>02</span>
+      <h2>Know who is on site</h2>
+      <p>See expected, checked-in, and checked-out visits at a glance, with a clear record of each visit's progress.</p>
+    </article>
+    <article>
+      <span>03</span>
+      <h2>Give teams the right view</h2>
+      <p>Role-based access gives Administrators system oversight while Receptionists manage shared visitor operations.</p>
+    </article>
+  </section>
+  <section class="about-closing">
+    <h2>Every guest deserves a great first impression.</h2>
+    <p>SecureVisit gives your team a practical way to make each arrival feel a little more welcoming and a lot more organized.</p>
+  </section>
+</div>
