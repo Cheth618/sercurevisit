@@ -1,0 +1,3 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block extrahead %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/password-toggle.css' %}?v=20261202-all-passwords"><script defer src="{% static 'js/password-toggle.js' %}?v=20261202-all-passwords"></script>{% endblock %}

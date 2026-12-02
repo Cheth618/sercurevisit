@@ -8,7 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20261202-password-toggle">
+    <link rel="stylesheet" href="{% static 'css/password-toggle.css' %}?v=20261202-all-passwords">
     <script defer src="{% static 'js/app.js' %}?v=20261202-password-toggle"></script>
+    <script defer src="{% static 'js/password-toggle.js' %}?v=20261202-all-passwords"></script>
 </head>
 <body>
 {% if user.is_authenticated %}
@@ -32,7 +34,7 @@
         {% endif %}
         <div class="side-bottom">
             <div class="user">
-                {% if user.profile.image %}<img class="avatar profile-photo" src="{{ user.profile.image.url }}" alt="{{ user.username }} profile photo">{% else %}<span class="avatar">{{ user.username|slice:':1'|upper }}</span>{% endif %}
+                {% if user.profile.image %}<img class="avatar profile-photo" src="{{ user.profile.image.url }}" data-initial="{{ user.username|slice:':1'|upper }}" alt="{{ user.username }} profile photo">{% else %}<span class="avatar">{{ user.username|slice:':1'|upper }}</span>{% endif %}
                 <span><b>{{ user.get_full_name|default:user.username }}</b>
                     <small>{% if user.is_superuser or user.profile.role == 'ADMIN' %}Administrator{% else %}Receptionist{% endif %}</small>
                 </span>
