@@ -3,6 +3,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   const useInitial=()=>{if(!image.isConnected)return;const fallback=document.createElement('span');fallback.className=image.className.replace(/\bprofile-photo\b/g,'').trim();fallback.textContent=image.dataset.initial||'?';image.replaceWith(fallback)};
   image.addEventListener('error',useInitial,{once:true});if(image.complete&&image.naturalWidth===0)useInitial();
  });
+ document.querySelectorAll('img.profile-image-preview').forEach(image=>image.addEventListener('error',()=>{image.parentElement.hidden=true},{once:true}));
+ document.querySelectorAll('[data-profile-image-input]').forEach(input=>{
+  const preview=document.getElementById(input.dataset.profileImageInput);let previewUrl;
+  input.addEventListener('change',()=>{const file=input.files?.[0];if(!file||!preview)return;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(file);preview.src=previewUrl;preview.alt='Selected profile photo preview';preview.hidden=false;preview.parentElement.hidden=false});
+ });
  if(document.querySelector('form[action$="/logout/"]') && performance.getEntriesByType('navigation')[0]?.type==='reload'){
   const token=document.querySelector('input[name="csrfmiddlewaretoken"]')?.value;
   if(token) fetch('/accounts/logout/',{method:'POST',headers:{'X-CSRFToken':token}}).finally(()=>location.replace('/accounts/login/'));
